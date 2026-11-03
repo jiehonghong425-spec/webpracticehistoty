@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="黄洁鸿的个人博客——记录 Web 开发、AI 学习与生活思考">
+    <title>洁鸿的博客 | 首页</title>
+    <!-- 实验2：CSS 按职责拆分，按顺序引用（先重置→再基础→再公共→再主页专属） -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/name.css">
+    <link rel="stylesheet" href="../css/night.css">
+</head>
+
+<body>
+<!-- ============ 页头 ============ -->
+<header class="site-header" >
+    <div class="header-inner">
+        <a href="#" class="brand"> 666</a>
+        <nav class="site-nav">
+            <ul class="main-menu">
+                <li ><a href="name.html" class="hello" >首页</a></li>
+                
+                <li><a href="register.html" class="printer">注册</a></li>
+
+            </ul>
+        </nav>
+          <!-- 实验3：换肤按钮，点击通过 classList 切换 body 的 .night 类 -->
+        <button id="skinBtn" class="skin-btn" type="button">更换皮肤</button>
+    </div>
+</header>
+
+<main class="site-main">
+    <!-- Hero 标语区 -->
+    <section class="hero">
+        <p class="eyebrow">HELLO, WORLD</p>
+        <h1>记录代码、学习与生活的<br>一个普通计科学生的自留地</h1>
+        <p class="muted-sub">在这里写写 HTML/CSS 的练习笔记，也写写踩过的坑。</p>
+        <a class="btn" href="#posts">开始阅读 ↓</a>
+    </section>
+    <div class="layout" id="posts">
+        <div class="content">
+
+            <section class="content1" id="n">
+                <h2 class="section-title">最新文章 <span id="articleCount" class="count-badge">0</span></h2>
+                <!-- 实验4：原文章列表标签已删除，只保留空容器，内容由 name.js 动态生成 -->
+                 <div>
+                      <input type="text" id="searchInput" placeholder="搜索文章">
+                      
+                        <button id="resetButton">重置</button>
+                 </div>
+                <!-- 实验4：文章搜索框（条件查询 + 重置） -->
+                <div id = "postList"></div>  
+            </section>
+
+
+            
+            <section class="content2">
+                <h3>标签云</h3>
+                <ul class="tag-cloud">
+                    <li><a href="#">HTML</a></li>
+                    <li><a href="#">CSS</a></li>
+                    <li><a href="#">Flex</a></li>
+                    <li><a href="#">盒模型</a></li>
+                    <li><a href="#">前端</a></li>
+                    <li><a href="#">学习笔记</a></li>
+                    <li><a href="#">生活</a></li>
+                </ul>
+            </section>
+
+            <!-- 订阅表单 -->
+            <section class="panel">
+                <h3>订阅更新</h3>
+                <p class="hint-text">留下邮箱，新文章第一时间通知你。</p>
+                <form  class="sub-form">
+                    <label for="name">昵称</label>
+                    <input type="text" id="name" name="name" placeholder="怎么称呼你"><br>
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com">
+                    <button type="submit" >订阅</button>
+                </form>
+                
+                <p class='hint-text'>共 <span id='msgCount'>0</span> 条留言</p>
+
+                <form id='msgForm' class='sub-form'>
+                    <label for="msgName">用户名</label>
+                    <input type="text" id="msgName" placeholder="你的名字"><br>
+                    <label for="msgContent">留言内容</label>
+                    <textarea id="msgContent" rows="3" placeholder="写点留言吧"></textarea><br>
+                    <button type="submit" >提交留言</button>
+                </form>
+                    
+                <ul id="messageList" class="message-list"></ul>
+            </section>
+        </div>
+
+        <aside class="sidebar">
+            <section class="panel" id="about">
+                <div class="avatar" >黄<img src="../屏幕截图 2026-10-11 171209.png" height=100% width=100%></div>
+
+                <h3>关于我</h3>
+                <p>黄洁鸿，重庆，计算机科学与技术大二在读。喜欢折腾前端，也在慢慢学 AI。</p>
+                <ul class="social">
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">知乎</a></li>
+                    <li><a href="#">邮箱</a></li>
+                </ul>
+                
+            </section>
+        </aside>
+    </div>
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="site-footer">
+    <p>© 2026 洁鸿的博客 · 用 HTML + CSS 手写而成 · 渝ICP备xxxx号</p>
+</footer>
+<script src="../js/posts.js"></script>
+<script src="../js/name.js"></script>
+</body>
+</html>

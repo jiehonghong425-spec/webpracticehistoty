@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="实验二：CSS 样式重置与组件化——黄洁鸿的博客">
+    <title>实验二：CSS 样式重置与组件化 | 洁鸿的博客</title>
+    <!-- 实验2：按顺序引用 重置→基础→公共→文章页专属 -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/article.css">
+</head>
+
+<body>
+<!-- ============ 页头：直接复制 name.html 的页头结构 ============ -->
+<header class="site-header">
+    <div class="header-inner">
+        <a href="name.html" class="brand">洁鸿.blog</a>
+        <nav class="site-nav">
+            <ul class="main-menu">
+                <li><a href="name.html" class="hello">首页</a></li>
+                <li><a href="#" class="printer">关于</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="site-main">
+
+    <div class="layout">
+        <!-- 主栏：一篇完整文章 -->
+        <div class="content">
+            <article class="article-detail">
+
+                <a class="back-link" href="name.html">← 返回首页</a>
+
+                <h1>实验二：CSS 样式重置与组件化拆分</h1>
+
+                <div class="article-meta">
+                    2026-10-12 · 标签：CSS / 学习笔记
+                </div>
+
+                <div class="article-body">
+                    <p>实验一我们把所有样式都写在了 <code>1.css</code> 一个文件里。当页面变多后，这种写法会越来越难维护。实验二要做的，就是把样式按职责拆开，让多个页面能复用同一套页头、页脚和卡片样式。</p>
+
+                    <h2>一、为什么要做样式重置</h2>
+                    <p>不同浏览器会给 HTML 元素加默认样式，比如 <code>body</code> 自带外边距、列表自带圆点。为了让页面在所有浏览器上从同一起点开始，我们新建 <code>reset.css</code> 把这些默认值清掉。</p>
+                    <blockquote>注意：不要图省事写 <code>* { margin:0; padding:0; }</code>，它会把标题、段落该有的间距也清掉。</blockquote>
+
+                    <h2>二、CSS 文件怎么拆</h2>
+                    <p>拆分后的结构：</p>
+                    <pre><code>css/
+├── reset.css    /* 样式重置 */
+├── base.css     /* 全站字体/颜色/链接 */
+├── common.css    /* 页头/页脚/导航等公共组件 */
+├── main.css     /* 主页专属 */
+└── article.css  /* 文章页专属 */</code></pre>
+                    <p>在 HTML 的 <code>&lt;head&gt;</code> 里按顺序引用：先重置，再基础，再公共组件，最后才是当前页面自己的样式。</p>
+
+                    <h2>三、新建内容页复用公共样式</h2>
+                    <p>本页 <code>article.html</code> 就是这样：页头、页脚、导航直接从 <code>name.html</code> 复制过来，CSS 只引用 <code>reset / base / common</code> 三个公共文件，再额外加载 <code>article.css</code> 写文章正文排版。以后改导航颜色，只改 <code>common.css</code> 一处，两个页面同时生效。</p>
+                </div>
+
+                <div class="article-tags">
+                    标签：HTML · CSS · Flex · 前端学习
+                </div>
+
+            </article>
+        </div>
+
+        <!-- 侧边栏：复用 name.html 的 panel 结构 -->
+        <aside class="sidebar">
+            <section class="panel" id="about">
+                <div class="avatar">
+                    <img src="../屏幕截图 2026-10-11 171209.png" alt="头像">
+                </div>
+                <h3>关于我</h3>
+                <p>黄洁鸿，重庆，计算机科学与技术大二在读。喜欢折腾前端，也在慢慢学 AI。</p>
+                <ul class="social">
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">知乎</a></li>
+                    <li><a href="#">邮箱</a></li>
+                </ul>
+            </section>
+        </aside>
+    </div>
+</main>
+
+<!-- ============ 页脚：同样复制 name.html ============ -->
+<footer class="site-footer">
+    <p>© 2026 洁鸿的博客 · 用 HTML + CSS 手写而成 · 渝ICP备xxxx号</p>
+</footer>
+
+</body>
+</html>

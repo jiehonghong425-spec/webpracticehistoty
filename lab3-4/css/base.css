@@ -1,0 +1,31 @@
+/* ============================================================
+   base.css · 全站基础样式（实验2 第2步）
+   从 1.css 拆出：字体、颜色、链接、正文基础
+   ============================================================ */
+
+/* 全局字体 */
+* {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  font-weight: normal;
+}
+
+/* 页面基础 */
+body {
+  background-color: #f0f0f0;          /* 浅灰底，衬托白卡片 */
+  color: #222;
+  padding-top: 88px;                 /* 给 fixed 导航让位 */
+}
+
+/* 链接基础 */
+a {
+  color: #bd8839;                     /* 金棕色 */
+}
+a:hover {
+  color: #ff5959;                     /* hover 变红 */
+}
+
+/* 标题字号 */
+h1 { font-size: 30px; }
+h2 { font-size: 26px; }
+h3 { font-size: 20px; }

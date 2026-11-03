@@ -1,0 +1,64 @@
+
+/* 换肤按钮（位于页头） */
+.skin-btn {
+  background: #222;
+  color: #bd8839;
+  border: 1px solid #bd8839;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+.skin-btn:hover { color: #fff; }
+
+/* ============ 夜间模式：body.night 下的全局覆盖 ============ */
+
+/* 页面底色：深色 + 浅色文字 */
+body.night {
+  background-color: #121212;
+  color: #e6e6e6;
+}
+
+/* 页头、页脚改为更深的黑 */
+body.night .site-header { background-color: #0d0d0d; }
+body.night .site-footer { background: #0a0a0a; color: #888; }
+
+/* 白卡片统一换成深灰卡片、深色边框 */
+body.night .hero,
+body.night .content1,
+body.night .content2,
+body.night .panel,
+body.night .article-detail {
+  background-color: #1e1e1e;
+  border-color: #333;
+}
+
+/* 文字颜色调亮 */
+body.night .hero h1 { color: #7fc8b0; }
+body.night .hero p,
+body.night .muted-sub,
+body.night .excerpt,
+body.night .hint-text,
+body.night .panel p,
+body.night .panel h3,
+body.night .content2 h3,
+body.night .section-title { color: #ccc; }
+
+/* 链接与标签云在夜间保持辨识度 */
+body.night .article1 a { color: #7fc8b0; }
+body.night .tag-cloud a { background: #333; color: #7fc8b0; }
+body.night .tag-cloud a:hover { background: #bd8839; color: #fff; }
+
+/* 侧边栏社交链接 */
+body.night .social a { color: #bd8839; }
+
+/* 表单输入框夜间配色 */
+body.night .sub-form input {
+  background: #2a2a2a; color: #eee; border: 1px solid #555;
+}
+body.night .sub-form button { background: #1a1a1a; }
+
+/* 订阅表单的 label */
+body.night .sub-form label { color: #bbb; }

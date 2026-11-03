@@ -1,0 +1,150 @@
+/* ============================================================
+   main.css · 主页 name.html 专属样式（实验2 第4步）
+   从 1.css 拆出：Hero 区、左右分栏 grid、文章卡片、标签云、订阅表单
+   ============================================================ */
+
+/* ============================================================
+   Hero 标语区（白卡片 + 黑粗边框）
+   ============================================================ */
+.hero {
+  padding: 60px 40px;
+  margin: 30px 10%;
+  background-color: #ffffff;
+  border-radius: 6px;
+  border: 4px solid #000000;
+}
+.hero h1 {
+  color: #477eff;
+  margin-bottom: 12px;
+}
+.hero p {
+  color: #7fc8b0;
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+
+
+/* 白色卡片：黑粗边框 */
+.content1,
+.content2 {
+  background-color: #ffffff;
+  max-width: 100%;
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 6px;
+  border: 4px solid #000000;
+}
+.content1 h2 {
+  font-size: 30px;
+  font-weight: 700;
+}
+.article1 {
+  margin-bottom: 20px;
+  padding: 12px;
+  border-radius: 6px;
+  border: 2px solid #000000;
+}
+.article1 a {
+  color: #7fc8b0;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 0 10px;
+
+  border-left:4px solid #43d50c;
+}
+.article1 p{
+  color: #555555;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.article1 a:hover { color: #ff5959; }
+.excerpt {
+  margin-top: 8px;
+  color: #555;
+  font-size: 14px;
+}
+
+/* 标签云 */
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tag-cloud a {
+  display: inline-block;
+  padding: 3px 12px;
+  background: #222;
+  color: #7fc8b0;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.tag-cloud a:hover { background: #bd8839; color: #fff; }
+
+/* 侧边栏面板 */
+.panel {
+  background-color: #ffffff;
+  padding: 18px;
+  border-radius: 6px;
+  border: 3px solid #000;
+  margin-bottom: 20px;
+}
+.panel h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.panel p { font-size: 14px; color: #555; }
+
+
+
+.social a { font-size: 14px; color: #bd8839;max-width:100%; }
+
+/* 订阅表单 */
+.sub-form label {
+  display: block;
+  font-size: 13px;
+  margin-top: 8px;
+  color: #555;
+}
+
+.sub-form input {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+  border: 1px solid #999;
+  border-radius: 4px;
+}
+.sub-form button {
+  margin-top: 12px;
+  padding: 6px 18px;
+  background: #000;
+  color: #bd8839;
+  border: 1px solid #bd8839;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.hint-text { font-size: 13px; color: #888; }
+
+.count-badge {
+  padding: 3px 8px;
+  background: #bd8839;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.empty-tip{
+  color: #bd8839;
+  font-size: 14px;
+}
+
+.article-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #999;
+}
+#msgContent{
+  width:100%;
+}

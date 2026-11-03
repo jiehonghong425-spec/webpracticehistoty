@@ -1,0 +1,105 @@
+/* ============================================================
+   common.css · 全站公共组件（实验2 第3步）
+   从 1.css 拆出：页头、导航按钮、页脚、通用按钮
+   主页 name.html 和内容页 article.html 都复用这一套
+   ============================================================ */
+
+/* ============================================================
+   页头：黑底固定导航（两个页面共用）
+   ============================================================ */
+.site-header {
+  background-color: #000000;
+  height: 88px;
+  position: fixed;           /* 固定在窗口顶部 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;              /* 不被其他内容盖住 */
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 导航菜单横向排列 */
+.main-menu {
+  display: flex;
+  gap: 10px;
+}
+
+/* 品牌名 / 导航按钮：黑底金边框 */
+.brand,
+.hello,
+.printer {
+  color: #bd8839;
+  background-color: #222;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #bd8839;
+  display: inline-block;
+}
+.brand { color: #7fc8b0; }
+.hello:hover,
+.printer:hover { color: #fff; }
+
+/* ============================================================
+   主体左右分栏（grid 布局）服用布局
+
+   ============================================================ */
+.layout {
+  max-width: 80%;
+  margin: 2rem auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 70% 25%;
+  gap: 5%;
+}
+/* 圆形头像 */
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 2px solid #bd8839;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ============================================================
+   通用按钮
+   ============================================================ */
+.btn {
+  display: inline-block;
+  color: #fff;
+  background-color: #222;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #bd8839;
+  margin-top: 16px;
+}
+.btn:hover { color: #bd8839; }
+
+/* ============================================================
+   页脚（两个页面共用）
+   ============================================================ */
+.site-footer {
+  background: #000;
+  color: #999;
+  text-align: center;
+  padding: 24px;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+/* 社交链接 */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
