@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="黄洁鸿的个人博客 Vue3 重构版——记录 Web 开发、AI 学习与生活思考">
+    <title>洁鸿的博客 | Vue3 选项式 API 版</title>
+    <!-- 样式按职责拆分，顺序与原项目一致：重置 → 基础 → 公共 → 页面专属 → 夜间模式 -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/name.css">
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="css/article.css">
+    <link rel="stylesheet" href="css/night.css">
+    <link rel="stylesheet" href="css/vue-extras.css">
+</head>
+<body>
+<div id="app">
+    <site-header :is-night="isNight" @toggle-skin="toggleNight"></site-header>
+    <!-- 动态组件：按 hash 路由切换三个视图，文章 id 通过 prop 传入 -->
+    <component :is="currentView"
+               v-bind="routeName === 'article' ? { articleId: routeArticleId } : {}"></component>
+    <site-footer></site-footer>
+</div>
+
+<!-- Vue3 本地全局构建版（离线可用，无需 npm 构建） -->
+<script src="js/vue.global.js"></script>
+<!-- 数据模块 -->
+<script src="js/data/posts.js"></script>
+<!-- 组件（普通 script 顺序加载，挂载到 window 全局对象） -->
+<script src="js/components/site-header.js"></script>
+<script src="js/components/site-footer.js"></script>
+<script src="js/components/home-view.js"></script>
+<script src="js/components/register-view.js"></script>
+<script src="js/components/article-view.js"></script>
+<!-- 根应用 -->
+<script src="js/app.js"></script>
+</body>
+</html>

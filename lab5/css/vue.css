@@ -1,0 +1,96 @@
+/* Hero 副标题 */
+.muted-sub {
+  color: #666;
+  margin: 10px 0 20px;
+  line-height: 1.8;
+}
+
+/* 留言删除按钮 */
+.msg-del-btn {
+  margin-left: 8px;
+  padding: 2px 10px;
+  background: transparent;
+  color: #ff5959;
+  border: 1px solid #ff5959;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.msg-del-btn:hover {
+  background: #ff5959;
+  color: #fff;
+}
+.content .form-msg { margin-top: 12px; }
+
+/* 夜间模式：注册卡片 */
+body.night .reg-card { background-color: #1e1e1e; border-color: #333; }
+body.night .reg-card h1 { color: #7fc8b0; }
+body.night .reg-card > p,
+body.night .form-item label { color: #ccc; }
+body.night .form-item input { background: #2a2a2a; color: #eee; border-color: #555; }
+body.night .submit-btn { background: #1a1a1a; }
+
+/* 夜间模式：文章正文 */
+body.night .article-body p { color: #ccc; }
+body.night .article-body h2,
+body.night .article-body h3 { color: #e6e6e6; }
+body.night .article-body blockquote { background: #2a2a2a; color: #ccc; }
+body.night .article-meta,
+body.night .article-tags { color: #999; }
+body.night .back-link { color: #7fc8b0; }
+
+/* ============ button 元素通用重置（替代原 a 标签） ============ */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 页头里的 brand / hello / printer 现在是 button，清掉默认按钮外观 */
+.site-header .brand,
+.site-header .hello,
+.site-header .printer {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* 文章标题链接按钮：无边框无底色，呈现原链接样式 */
+.link-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  color: #7fc8b0;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 0 10px;
+  border-left: 4px solid #43d50c;
+  text-align: left;
+}
+.link-btn:hover { color: #ff5959; }
+
+/* 标签云按钮 */
+.tag-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 3px 12px;
+  background: #222;
+  color: #7fc8b0;
+  border: none;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.tag-btn:hover { background: #bd8839; color: #fff; }
+
+/* 返回按钮：呈现原返回链接样式 */
+button.back-link {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* 夜间模式：链接按钮与标签按钮 */
+body.night .link-btn { color: #7fc8b0; }
+body.night .tag-btn { background: #333; color: #7fc8b0; }
+body.night .tag-btn:hover { background: #bd8839; color: #fff; }

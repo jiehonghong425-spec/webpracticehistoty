@@ -1,0 +1,89 @@
+/* blog.css —— Vue 重构版博客主页样式，沿用实验4的深绿配色与卡片风格 */
+:root {
+  --ink:#1f2421; --muted:#6b736d; --line:#e3e5de; --bg:#f7f6f1;
+  --brand:#2f6f5e; --brand-soft:#eef4f1; --warn:#a3583f;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.7;
+}
+
+/* 页头 */
+.site-header { background:#fff; border-bottom:1px solid var(--line); }
+.header-inner {
+  max-width:960px; margin:0 auto; padding:14px 18px;
+  display:flex; flex-wrap:wrap; align-items:center; gap:16px;
+}
+.brand { font-size:18px; font-weight:700; color:var(--brand); text-decoration:none; }
+.site-nav a { color:var(--muted); text-decoration:none; margin-right:14px; font-size:14px; }
+.site-nav a:hover { color:var(--brand); }
+
+.wrap { max-width:960px; margin:0 auto; padding:26px 18px 40px; }
+
+/* Hero */
+.hero { padding:18px 0 26px; }
+.hero h1 { font-size:26px; margin:6px 0; }
+.hero p { color:var(--muted); margin:0; }
+
+/* 卡片 */
+.card {
+  background:#fff; border:1px solid var(--line); border-radius:10px;
+  padding:18px 20px; margin-bottom:18px;
+}
+.card h2 { font-size:19px; margin:0 0 12px; }
+.card h3 { font-size:16px; margin:0 0 10px; }
+
+/* 搜索区 */
+.search-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.search-bar input[type="search"] {
+  flex:1 1 240px; min-width:200px; padding:9px 12px;
+  border:1px solid #d5d9cf; border-radius:8px; font-size:14px;
+}
+.search-meta { font-size:13px; color:var(--muted); margin:10px 0 0; }
+.feedback { font-size:13px; color:var(--warn); margin:8px 0 0; }
+
+/* 文章卡片 */
+.article-card {
+  border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:12px;
+}
+.article-card .meta { font-size:13px; color:var(--muted); }
+.article-card h3 { font-size:17px; margin:4px 0; }
+.article-card p { margin:0; color:#444b46; font-size:14px; }
+.category {
+  display:inline-block; font-size:12px; color:var(--brand);
+  background:var(--brand-soft); border-radius:999px; padding:1px 9px; margin-left:8px;
+}
+
+/* 表单 */
+.field { margin-bottom:12px; }
+.field label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+.field input, .field textarea {
+  width:100%; padding:9px 11px; border:1px solid #d5d9cf;
+  border-radius:8px; font-size:14px; font-family:inherit;
+}
+.field textarea { min-height:84px; resize:vertical; }
+
+button {
+  padding:9px 16px; border:1px solid #cfd5c8; background:#fff;
+  border-radius:8px; font-size:14px; cursor:pointer; color:var(--ink);
+}
+button.primary { background:var(--brand); border-color:var(--brand); color:#fff; }
+button.secondary { color:var(--muted); }
+
+/* 留言列表 */
+.message-list { list-style:none; margin:0; padding:0; }
+.message-list li {
+  border-bottom:1px solid var(--line); padding:12px 0;
+}
+.message-list strong { font-size:14px; }
+.message-list p { margin:4px 0 8px; font-size:14px; color:#3f4641; }
+.count-line { font-size:14px; margin:0 0 10px; }
+.empty { color:#9aa09a; font-size:13px; padding:8px 0; }
+
+footer.site-footer {
+  border-top:1px solid var(--line); text-align:center;
+  color:var(--muted); font-size:12px; padding:18px;
+}

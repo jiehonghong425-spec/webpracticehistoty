@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <div id="app">
+    <h1>Lab 5</h1>
+
+    <div>
+      <pre>{{ message }}</pre>
+    </div>
+    <div>
+      <p>{{ message }}</p>
+    </div>
+    <div>
+      <p v-text="message"></p>
+    </div>
+    <div>
+      <p v-html="message"></p>
+    </div>
+  </div>
+
+  <!-- 第一个 script：引入 Vue 3 库，标签必须闭合 -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.44/dist/vue.global.js"></script>
+  <!-- 第二个 script：自己的业务代码 -->
+  <script>
+    Vue.createApp({
+      data() {
+        return {
+          message: 'Hello Vue!'
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>

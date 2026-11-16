@@ -57,11 +57,8 @@ let messages = [];
 let messageId = 1;                                    // 自增编号
 
 function renderMessage() {
-  messages = getFromLocal('messages');                // 每次从本地读取最新数据
-  messageId = messages.reduce(function (max, m) {     // 恢复编号：已有最大值 + 1
-    return Math.max(max, m.messageId || 0);
-  }, 0) + 1;
-
+  messages = getFromLocal('messages');                
+  messageId = messages.length+ 1;
   const list = document.getElementById('messageList');
   list.innerHTML = '';                                // ① 清空旧节点
 

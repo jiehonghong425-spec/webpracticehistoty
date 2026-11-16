@@ -1,0 +1,91 @@
+/* ============================================================
+   article.css · 文章内容页专属（实验2 第5步）
+   延续 name.html 的白卡片 + 黑粗边框风格
+   ============================================================ */
+
+/* 文章最外层卡片 */
+.article-detail {
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 6px;
+  padding: 36px 32px;
+}
+
+
+/* 返回首页 */
+.back-link {
+  display: inline-block;
+  font-size: 14px;
+  color: #7fc8b0;
+  text-decoration: underline;
+  margin-bottom: 16px;
+}
+.back-link:hover { color: #ff5959; }
+
+/* 文章大标题 */
+.article-detail h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #477eff;
+  margin-bottom: 10px;
+}
+
+/* 元信息 */
+.article-meta {
+  font-size: 13px;
+  color: #888;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed #999;
+  margin-bottom: 20px;
+}
+
+/* 正文段落 */
+.article-body p {
+  margin: 14px 0;
+  color: #333;
+  line-height: 1.9;
+}
+.article-body h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 24px 0 10px;
+  padding-left: 10px;
+  border-left: 8px solid #bd8839;
+}
+.article-body h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 18px 0 8px;
+  color: #222;
+}
+
+/* 引用块 */
+.article-body blockquote {
+  margin: 16px 0;
+  padding: 12px 16px;
+  background: #f5f5f5;
+  border-left: 4px solid #7fc8b0;
+  color: #555;
+}
+
+/* 代码块 */
+.article-body pre {
+  background: #222;
+  color: #7fc8b0;
+  padding: 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.article-body code {
+  font-family: Consolas, Monaco, monospace;/* 微软，苹果，同用*/
+}
+
+/* 文章末尾标签 */
+.article-tags {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 2px dashed #999;
+  font-size: 14px;
+  color: #888;
+}

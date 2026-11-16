@@ -1,0 +1,43 @@
+/* ============================================================
+   reset.css · 样式重置（实验2 第1步）
+   作用：清零浏览器默认样式，让页面从统一起点开始
+   ============================================================ */
+
+/* 1. 盒模型：宽高含 padding 和 border */
+* {
+  box-sizing: border-box;
+}
+
+/* 2. 清除常用标签默认外边距 */
+body, h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+  margin: 0;
+}
+
+/* 3. 去掉列表默认缩进和圆点 */
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* 4. 表单控件继承正文字体 */
+button, input, select, textarea {
+  font: inherit;
+}
+
+/* 5. 图片自适应不溢出容器 */
+img, video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 6. 表格合并边框 */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* 7. 链接默认去掉下划线 */
+a {
+  text-decoration: none;
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vue 重构博客主页 | 洁鸿的博客</title>
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#">洁鸿.blog</a>
+    <nav class="site-nav">
+      <a href="#">首页</a>
+      <a href="#">关于</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Vue 接管的区域：模板就写在 #app 内，mount 时自动取它的 innerHTML 作为模板 -->
+<div id="app">
+<main class="wrap">
+
+  <section class="hero">
+    <p>HELLO, WORLD</p>
+    <h1>Vue 重构版博客主页</h1>
+    <p>博文列表 / 标题搜索 / 留言增删，全部由 Vue 响应式渲染</p>
+  </section>
+
+  <!-- ===== 步骤1 博文列表 + 步骤2 标题搜索 ===== -->
+  <section class="card">
+    <h2>最新文章</h2>
+
+    <!-- 搜索栏：v-model 双向绑定 keyword，@click 触发重置方法 -->
+    <div class="search-bar">
+      <input type="search" v-model="keyword" placeholder="输入标题关键词，例如：HTML">
+      <button type="button" class="secondary" @click="resetSearch">重置筛选</button>
+    </div>
+
+    <p class="search-meta">
+      当前关键词：{{ keyword || '（空）' }}　|　
+      显示 <b>{{ filteredArticles.length }}</b> / 共 {{ articles.length }} 篇文章
+    </p>
+    <p class="feedback">{{ searchFeedback }}</p>
+
+    <!-- 无结果提示：v-if 条件成立时才渲染这个元素 -->
+    <div v-if="filteredArticles.length === 0" class="empty">
+      没有找到相关文章，请更换关键词。
+    </div>
+
+    <!-- 文章列表：v-for 遍历计算属性返回的新数组，:key 绑定唯一 id -->
+    <article v-for="article in filteredArticles" :key="article.id" class="article-card">
+      <div class="meta">
+        {{ article.date }}
+        <span class="category">{{ article.category }}</span>
+      </div>
+      <h3>{{ article.title }}</h3>
+      <p>{{ article.summary }}</p>
+    </article>
+  </section>
+
+  <!-- ===== 步骤3：留言新增与删除 ===== -->
+  <section class="card">
+    <h2>给博主留言</h2>
+
+    <!-- 提交事件绑在 form 上并加 .prevent：回车也能提交，且阻止表单默认的刷新/跳转 -->
+    <form @submit.prevent="addMessage">
+      <div class="field">
+        <label for="nickname">昵称（1~20 字）</label>
+        <!-- ref 是模板引用标记，业务代码里通过 this.$refs.nicknameInput 拿到这个真实 DOM -->
+        <input id="nickname" ref="nicknameInput" v-model="nickname"
+               maxlength="20" required placeholder="例如：小林">
+      </div>
+      <div class="field">
+        <label for="content">留言内容（1~300 字）</label>
+        <textarea id="content" v-model="content" maxlength="300" required
+                  placeholder="写下你的学习问题或建议"></textarea>
+      </div>
+      <button type="submit" class="primary">发表留言</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h3>留言列表</h3>
+    <p class="count-line">共 {{ messages.length }} 条留言</p>
+    <div v-if="messages.length === 0" class="empty">还没有留言，来写第一条吧。</div>
+
+    <ul class="message-list">
+      <li v-for="message in messages" :key="message.id">
+        <strong>{{ message.nickname }}</strong>
+        <p>{{ message.content }}</p>
+        <button type="button" class="secondary" @click="deleteMessage(message.id)">删除留言</button>
+      </li>
+    </ul>
+  </section>
+</main>
+</div>
+
+
+<script src="../vue.global.js"></script>
+<script src="posts.js"></script>
+<script>
+  const { createApp } = Vue;
+
+  const app = createApp({
+    data() {
+      return {
+        articles: blogArticles,      // 数据来自 posts.js
+        messages: blogMessages,
+        keyword: '',                 // 搜索框双向绑定的关键字
+        searchFeedback: '尚未输入搜索关键词。',
+        nickname: '',                // 留言表单绑定的昵称
+        content: ''                  // 留言表单绑定的内容
+      };
+    },
+
+    computed: {
+      // 依赖 keyword 和 articles：任一变化自动重算，返回新数组，不改动原数据
+      filteredArticles() {
+        const kw = this.keyword.trim();
+        if (kw === '') return this.articles;
+        return this.articles.filter(article => article.title.includes(kw));
+      }
+    },
+
+    watch: {
+      // 监听 keyword：把"数据变化信息"显示在页面上
+      keyword(newValue, oldValue) {
+        if (newValue.trim() === '') {
+          this.searchFeedback = '已清空关键词，恢复显示全部文章。';
+        } else {
+          this.searchFeedback = '关键词由「' + (oldValue || '空') + '」变为「' + newValue + '」';
+        }
+      }
+    },
+
+    methods: {
+      // 重置：keyword 清空后，computed 和 watch 会自动联动
+      resetSearch() {
+        this.keyword = '';
+      },
+
+      // 新增留言：form 的 @submit.prevent 触发
+      addMessage() {
+        // form 上已有 required，这里再兜底判空一次
+        if (this.nickname.trim() === '' || this.content.trim() === '') return;
+
+        // 新 id 取当前最大 id + 1，保证 :key 唯一
+        const maxId = this.messages.reduce((max, item) => Math.max(max, item.id), 0);
+        this.messages.push({
+          id: maxId + 1,
+          nickname: this.nickname.trim(),
+          content: this.content.trim()
+        });
+
+        // 清空输入框
+        this.nickname = '';
+        this.content = '';
+
+        // 附加功能：让昵称输入框重新获得焦点，方便连续留言
+        this.$refs.nicknameInput.focus();
+      },
+
+      // 删除留言：保留 id 不相等的项，重新赋值后响应式自动重渲染
+      deleteMessage(id) {
+        this.messages = this.messages.filter(message => message.id !== id);
+      }
+    }
+  });
+
+  // mount 返回根组件实例（组件代理），data/computed/methods 都挂在它上面；
+  // 注意 createApp 返回的 app 是应用对象，本身不暴露 articles 等数据
+  window.blogApp = app.mount('#app');   // 暴露根组件实例，方便控制台调试和自动化测试
+</script>
+</body>
+</html>

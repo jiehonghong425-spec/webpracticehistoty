@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洁鸿的博客 | Vue3 变量控制版</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/name.css">
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="css/article.css">
+    <link rel="stylesheet" href="css/night.css">
+    <link rel="stylesheet" href="css/vue.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 页头：夜间状态 + 三个事件监听 -->
+    <site-header
+      :is-night="isNight"
+      @toggle-skin="toggleNight"
+      @go-home="goHome"
+      @go-register="goRegister">
+    </site-header>
+
+    <!-- 主体：动态组件，文章 id 通过 prop 传入，并接收视图抛出的事件 -->
+    <component
+      :is="currentView"
+      :article-id="articleId"
+      @open-article="openArticle"
+      @go-home="goHome">
+    </component>
+
+    <site-footer></site-footer>
+  </div>
+
+  <!-- 加载顺序：Vue → 数据 → 组件 → 根应用 -->
+  <script src="js/vue.global.js"></script>
+  <script src="js/data/posts.js"></script>
+  <script src="js/components/site-header.js"></script>
+  <script src="js/components/site-footer.js"></script>
+  <script src="js/components/home-view.js"></script>
+  <script src="js/components/register-view.js"></script>
+  <script src="js/components/article-view.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
