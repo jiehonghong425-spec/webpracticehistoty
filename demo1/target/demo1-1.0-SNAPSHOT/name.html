@@ -93,6 +93,23 @@
             cursor: pointer;
         }
 
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .actions button {
+            margin-top: 0;
+            flex: 1;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #236b58;
+            border: 1px solid #236b58;
+        }
+
         :focus-visible {
             outline: 3px solid #bd8839;
             outline-offset: 2px;
@@ -102,8 +119,8 @@
 <body>
 <header><h1>博客登录</h1></header>
 <main>
-    <form action="/lifecycle" method="post">
-        <p>输入示例用户名和密码，理解Servlet如何收到信息</p>
+    <form action="lifecycle" method="post">
+        <p>先点「注册」创建账号，再点「登录」验证账号密码</p>
         <label for="username">用户名</label>
         <input autocomplete="username" id="username" name="username">
         <label for="password">密码</label>
@@ -114,7 +131,10 @@
             <label><input type="checkbox" name="column" value="后端开发"> 后端开发</label>
             <label><input type="checkbox" name="column" value="生活随笔"> 生活随笔</label>
         </fieldset>
-        <button type="submit">模拟登录</button>
+        <div class="actions">
+            <button type="submit" name="mode" value="login">登录</button>
+            <button type="submit" name="mode" value="register" class="btn-secondary">注册</button>
+        </div>
     </form>
 </main>
 </body>

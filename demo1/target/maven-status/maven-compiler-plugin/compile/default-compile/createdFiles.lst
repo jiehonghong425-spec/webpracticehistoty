@@ -1,4 +1,10 @@
+com\example\demo1\LogoutServlet.class
 com\example\demo1\LifeCycle.class
+com\example\demo1\CookieServlet01.class
+com\example\demo1\HomeServlet.class
 com\example\demo1\LifeCycleServlet.class
 com\example\demo1\test.class
 com\example\demo1\LoginServletTodo.class
+com\example\demo1\RememberUsernameServlet.class
+com\example\demo1\LoginProcessServlet.class
+com\example\demo1\User.class

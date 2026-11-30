@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>登录成功 · 我的博客</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: #273534;
+            background: #f5f3ef;
+            font: 16px/1.8 "Microsoft YaHei", sans-serif;
+        }
+
+        header, main {
+            padding-inline: max(5%, calc((100% - 1080px) / 2));
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            min-height: 80px;
+            background: white;
+            border-bottom: 1px solid #dfe5df;
+        }
+
+        .brand {
+            color: #273534;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        main {
+            padding-block: 40px;
+        }
+
+        h1 {
+            margin: 0 0 16px;
+        }
+
+        .result-message {
+            margin: 8px 0;
+            color: #63726b;
+        }
+
+        .result-success {
+            color: #236b58;
+        }
+
+        #username {
+            font-weight: bold;
+        }
+
+        p {
+            color: #63726b;
+        }
+
+        button {
+            margin-top: 24px;
+            padding: 8px 20px;
+            border: 0;
+            border-radius: 6px;
+            background: #236b58;
+            color: white;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        a {
+            color: #236b58;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <a class="brand" href="index.jsp">我的博客</a>
+</header>
+<main>
+    <h1>登录成功</h1>
+    <p class="result-message result-success">欢迎 <span id="username">朋友</span> 来到我的博客！</p>
+    <p>开始记录生活，分享你的学习与思考。</p>
+    <!-- 退出登录：提交到 LogoutServlet，由它销毁 Session 并清除 Cookie -->
+    <form action="loginform/todo/logout" method="post">
+        <button type="submit">退出登录</button>
+    </form>
+</main>
+<script>
+    // 静态 HTML 读不到 Session，用户名由重定向地址上的 ?user= 参数带过来
+    (function () {
+        var name = new URLSearchParams(location.search).get('user');
+        if (name) {
+            // 用 textContent 而不是 innerHTML，避免把用户输入当成 HTML 执行
+            document.getElementById('username').textContent = name;
+        }
+    })();
+</script>
+</body>
+</html>
