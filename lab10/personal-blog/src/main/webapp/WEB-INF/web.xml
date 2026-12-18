@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>personal-blog</display-name>
+
+    <!-- 过滤器按声明顺序执行：先统一字符集，再校验登录状态 -->
+    <filter>
+        <filter-name>characterEncodingFilter</filter-name>
+        <filter-class>com.jiehiong.blog.filter.CharacterEncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>characterEncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <filter>
+        <filter-name>loginCheckFilter</filter-name>
+        <filter-class>com.jiehiong.blog.filter.LoginCheckFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>loginCheckFilter</filter-name>
+        <url-pattern>/api/articles</url-pattern>
+        <url-pattern>/api/newarticle</url-pattern>
+    </filter-mapping>
+
+    <!-- Servlet 均使用 @WebServlet 注解注册，这里只指定默认首页 -->
+    <welcome-file-list>
+        <welcome-file>login.html</welcome-file>
+    </welcome-file-list>
+</web-app>

@@ -1,0 +1,167 @@
+/* ============================================================
+   个人博客 公共样式：登录页 / 博客首页 / 发布页共用
+   配色：墨绿主色 + 米白背景，风格简洁统一
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    color: #273534;
+    background: #f5f3ef;
+    font: 16px/1.8 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+/* ---------------- 顶部导航 ---------------- */
+header.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding: 0 5%;
+    background: #fff;
+    border-bottom: 1px solid #dfe5df;
+}
+
+.brand {
+    color: #273534;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav a, .nav span {
+    color: #4a5a54;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.nav a:hover { color: #236b58; }
+
+.nav .username { color: #236b58; font-weight: bold; }
+
+/* ---------------- 主体容器 ---------------- */
+.container {
+    max-width: 960px;
+    margin: 36px auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    font-size: 26px;
+    margin: 0 0 20px;
+}
+
+/* ---------------- 卡片 / 面板 ---------------- */
+.panel {
+    background: #fff;
+    border: 1px solid #dfe5df;
+    border-radius: 10px;
+    padding: 28px 32px;
+}
+
+/* 登录页窄卡片 */
+.panel-narrow {
+    max-width: 440px;
+    margin: 56px auto;
+}
+
+/* ---------------- 表单 ---------------- */
+label.field { display: block; margin-top: 16px; font-weight: bold; }
+
+input[type="text"], input[type="password"], textarea {
+    width: 100%;
+    padding: 9px 12px;
+    margin-top: 6px;
+    font: inherit;
+    border: 1px solid #bfcac4;
+    border-radius: 6px;
+    outline: none;
+}
+
+textarea { resize: vertical; min-height: 180px; }
+
+input:focus, textarea:focus { border-color: #236b58; }
+
+.hint { margin: 4px 0 0; font-size: 13px; color: #8a978f; }
+
+/* ---------------- 按钮 ---------------- */
+.btn {
+    display: inline-block;
+    padding: 9px 22px;
+    font: inherit;
+    color: #fff;
+    background: #236b58;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover { background: #1c5747; }
+.btn:disabled { background: #9db3ab; cursor: not-allowed; }
+
+.btn-block { width: 100%; margin-top: 22px; }
+
+.btn-ghost {
+    color: #236b58;
+    background: #fff;
+    border: 1px solid #236b58;
+}
+
+.btn-ghost:hover { background: #eef4f1; }
+
+/* ---------------- 提示信息 ---------------- */
+.message {
+    margin: 14px 0 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.message.error { color: #c0392b; }
+.message.success { color: #236b58; }
+
+/* ---------------- 文章列表 ---------------- */
+.article-card {
+    background: #fff;
+    border: 1px solid #dfe5df;
+    border-radius: 10px;
+    padding: 20px 26px;
+    margin-bottom: 18px;
+}
+
+.article-card h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.article-meta {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: #8a978f;
+}
+
+.article-content {
+    margin: 0;
+    color: #33443e;
+    white-space: pre-wrap;
+}
+
+.empty-tip {
+    text-align: center;
+    color: #8a978f;
+    padding: 40px 0;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}

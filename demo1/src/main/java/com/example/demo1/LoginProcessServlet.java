@@ -16,7 +16,21 @@ public class LoginProcessServlet extends HttpServlet {
             return;
         }
 
-        boolean valid = "admin".equals(user.getUsername()) && "123456".equals(user.getPassword());
+        // 实验9：改为查询数据库验证用户，不再与固定账号密码比较
+        UserDao userDao = new UserDao();
+        User found;
+        try {
+            found = userDao.findByNameAndPass(user.getUsername(), user.getPassword());
+        } catch (Exception e) {
+            throw new ServletException("查询数据库失败", e);
+        }
+
+        boolean valid = found != null;
+        if (valid) {
+            // 补上数据库中的主键，便于会话中标识当前用户
+            user.setId(found.getId());
+        }
+        // 验证结束后抹掉密码，会话中不保留明文
         user.setPassword(null);
 
         if (!valid) {

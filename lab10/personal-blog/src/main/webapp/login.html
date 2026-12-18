@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客登录 · 个人博客</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+    <header class="site-header">
+        <a class="brand" href="login.html">个人博客</a>
+        <nav class="nav">
+            <span>登录</span>
+        </nav>
+    </header>
+
+    <main class="panel panel-narrow">
+        <h1 class="page-title">博客登录</h1>
+        <p class="hint">演示账号：admin / 123456 或 jiehiong / 123456（数据来自 MySQL）</p>
+
+        <form @submit.prevent="login">
+            <label class="field">用户名
+                <input type="text" autocomplete="username" placeholder="请输入用户名"
+                       v-model.trim="username" required>
+            </label>
+
+            <label class="field">密码
+                <input type="password" autocomplete="current-password" placeholder="请输入密码"
+                       v-model="password" required>
+            </label>
+
+            <button type="submit" class="btn btn-block" :disabled="loading">
+                {{ loading ? '登录中…' : '登录' }}
+            </button>
+        </form>
+
+        <p v-if="message" class="message error">{{ message }}</p>
+    </main>
+</div>
+
+<script src="js/lib/vue.global.prod.js"></script>
+<script src="js/lib/axios.min.js"></script>
+<script>
+    Vue.createApp({
+        data() {
+            return {
+                username: '',
+                password: '',
+                loading: false,
+                message: ''
+            };
+        },
+        methods: {
+            async login() {
+                this.message = '';
+                this.loading = true;
+                try {
+                    await axios.post('api/login', new URLSearchParams({
+                        username: this.username,
+                        password: this.password
+                    }));
+                    // 后端只返回 JSON，跳转由前端决定
+                    location.href = 'blog.html';
+                } catch (e) {
+                    const status = e.response && e.response.status;
+                    if (status === 401) {
+                        this.message = (e.response.data && e.response.data.message) || '用户名或密码错误';
+                    } else if (status === 400) {
+                        this.message = '用户名和密码不能为空';
+                    } else if (status === 500) {
+                        this.message = '数据库异常，请确认 MySQL 已启动';
+                    } else {
+                        this.message = '网络异常，请重试';
+                    }
+                } finally {
+                    this.loading = false;
+                }
+            }
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>

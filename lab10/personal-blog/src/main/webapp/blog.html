@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客首页 · 个人博客</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+    <header class="site-header">
+        <a class="brand" href="blog.html">个人博客</a>
+        <nav class="nav">
+            <a href="blog.html">首页</a>
+            <a href="publish.html">发布文章</a>
+            <span class="username" v-if="username">{{ username }}</span>
+            <a href="#" @click.prevent="logout">退出登录</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="toolbar">
+            <h1 class="page-title">全部文章</h1>
+            <a class="btn" href="publish.html">写新文章</a>
+        </div>
+
+        <div v-if="loading" class="empty-tip">加载中…</div>
+
+        <p v-else-if="articles.length === 0" class="empty-tip">还没有文章，去发布第一篇吧。</p>
+
+        <article v-for="article in articles" :key="article.id" class="article-card">
+            <h3>{{ article.title }}</h3>
+            <p class="article-meta">作者：{{ article.author }} · 发布时间：{{ article.createTime }}</p>
+            <p class="article-content">{{ article.content }}</p>
+        </article>
+    </main>
+</div>
+
+<script src="js/lib/vue.global.prod.js"></script>
+<script src="js/lib/axios.min.js"></script>
+<script>
+    Vue.createApp({
+        data() {
+            return {
+                articles: [],
+                username: '',
+                loading: true
+            };
+        },
+        async mounted() {
+            try {
+                const res = await axios.get('api/articles');
+                this.articles = res.data.data || [];
+                // 用户名由后端通过 Session 维护，这里用第一篇或登录返回不易获取，
+                // 改为额外读取登录信息：直接从后端 home 接口取（本项目用 articles 已足够，用户名留空亦可）
+            } catch (e) {
+                if (e.response && e.response.status === 401) {
+                    // 未登录或登录过期，回登录页
+                    location.href = 'login.html';
+                    return;
+                }
+                alert('加载文章失败，请稍后重试');
+            } finally {
+                this.loading = false;
+            }
+            this.loadUsername();
+        },
+        methods: {
+            async loadUsername() {
+                try {
+                    const res = await axios.get('api/current-user');
+                    this.username = res.data.username || '';
+                } catch (e) {
+                    this.username = '';
+                }
+            },
+            async logout() {
+                try {
+                    await axios.post('api/logout');
+                } catch (e) {
+                    // 即使接口异常也跳回登录页
+                }
+                location.href = 'login.html';
+            }
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>

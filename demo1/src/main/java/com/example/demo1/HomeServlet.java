@@ -7,36 +7,40 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
-import java.io.PrintWriter;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
+/**
+ * 首页入口，充当"门卫"：
+ * 未登录 → 打回 login.html
+ * 已登录 → 重定向到 success.html，并把用户名带过去
+ */
 @WebServlet("/loginform/todo/home")
 public class HomeServlet extends HttpServlet {
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-        // 未登录用户不允许进入首页，打回登录页
-        HttpSession session = req.getSession(false);/* TODO 1：只获取已有Session，不创建 */;
+        // 只获取已有 Session，不新建，避免给没登录的游客凭空建会话
+        HttpSession session = req.getSession(false);
+
         User user = null;
         if (session != null) {
             user = (User) session.getAttribute("loginform.todo.user");
-            // TODO 2：从Session中取出User，键名loginform.todo.user
         }
+
+        // 未登录：打回登录页
         if (user == null) {
             resp.sendRedirect(req.getContextPath() + "/login.html");
             return;
         }
 
-        resp.setContentType("text/html;charset=UTF-8");
-        PrintWriter out = resp.getWriter();
-        out.write("<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"UTF-8\">");
-        out.write("<title>博客首页</title>");
-        out.write("<style>body{font:16px/1.8 'Microsoft YaHei',sans-serif;background:#f5f3ef;}");
-        out.write(".card{max-width:640px;margin:60px auto;padding:32px;background:#fff;");
-        out.write("border:1px solid #dfe5df;border-radius:10px;}");
-        out.write("a{color:#236b58;}</style></head><body>");
-        out.write("<div class=\"card\">");
-        out.write("<h1>欢迎回来，" + user.getUsername() + "</h1>");
-        out.write("<p>你已成功登录，这里是博客首页。Session 30 分钟无操作会自动失效。</p>");
-        out.write("<p><a href=\"" + req.getContextPath() + "/loginform/todo/logout\">退出登录</a></p>");
-        out.write("</div></body></html>");
+        // 已登录：把请求交给 success.html 展示，用户名通过 URL 参数带过去
+        // （success.html 是静态页，读不到 Session，只能这样传）
+        String target = req.getContextPath() + "/success.html";
+        String name = user.getUsername();
+        if (name != null && !name.isEmpty()) {
+            target += "?user=" + URLEncoder.encode(name, StandardCharsets.UTF_8);
+        }
+        resp.sendRedirect(target);
     }
 }

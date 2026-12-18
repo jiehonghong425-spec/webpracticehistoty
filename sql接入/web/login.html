@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>博客登录 · 我的博客</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            color: #273534;
+            background: #f5f3ef;
+            font: 16px/1.8 "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            min-height: 70px;
+            padding: 0 5%;
+            background: #fff;
+            border-bottom: 1px solid #dfe5df;
+        }
+
+        .brand {
+            color: #273534;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 460px;
+            margin: 48px auto;
+            padding: 32px;
+            background: #fff;
+            border: 1px solid #dfe5df;
+            border-radius: 10px;
+        }
+
+        h1 { margin: 0 0 4px; font-size: 24px; }
+
+        .status { margin: 0 0 20px; font-size: 13px; color: #8a978f; }
+
+        label { display: block; margin-top: 16px; font-weight: bold; }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 8px 12px;
+            margin-top: 6px;
+            font: inherit;
+            border: 1px solid #bfcac4;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus { border-color: #236b58; }
+
+        .remember-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            font-weight: normal;
+            font-size: 14px;
+            color: #63726b;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 10px;
+            font: inherit;
+            color: #fff;
+            background: #236b58;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #1c5747; }
+        button:disabled { background: #9db3ab; cursor: not-allowed; }
+
+        .error { margin: 14px 0 0; font-size: 14px; font-weight: bold; color: #c0392b; }
+    </style>
+</head>
+<body>
+<header>
+    <a class="brand" href="name.html">我的博客</a>
+</header>
+
+<!-- Vue 接管这块区域：v-model 双向绑定输入框，@submit.prevent 阻止表单默认提交 -->
+<main id="app">
+    <h1>博客登录</h1>
+    <p class="status">演示账号：admin / 123456（数据来自 MySQL 的 user 表）</p>
+
+    <form @submit.prevent="login">
+        <label>用户名
+            <input type="text" name="username" autocomplete="username"
+                   placeholder="请输入用户名" v-model.trim="username" required>
+        </label>
+
+        <label>密码
+            <input type="password" name="password" autocomplete="current-password"
+                   placeholder="请输入密码" v-model="password" required>
+        </label>
+
+        <label class="remember-option">
+            <input type="checkbox" name="remember" v-model="remember">记住用户名（7 天）
+        </label>
+
+        <button type="submit" :disabled="loading">{{ loading ? '登录中…' : '登录' }}</button>
+    </form>
+
+    <p v-if="message" class="error">{{ message }}</p>
+</main>
+
+<!-- 本地引用，断网也能跑 -->
+<script src="js/vue.global.prod.js"></script>
+<script src="js/axios.min.js"></script>
+
+<script>
+    Vue.createApp({
+        data() {
+            return {
+                username: '',
+                password: '',
+                remember: false,
+                loading: false,
+                message: ''
+            };
+        },
+
+        async mounted() {
+            // 页面一加载就问后端：上次记住的是谁？
+            try {
+                const response = await axios.get('api/remember-username', {responseType: 'text'});
+                this.username = response.data || '';
+                // 只有真的回填到用户名，才把勾选框打上
+                this.remember = this.username !== '';
+            } catch (e) {
+                this.message = '用户名回填失败，可手动输入后登录';
+            }
+        },
+
+        methods: {
+            async login() {
+                this.message = '';
+                this.loading = true;
+                try {
+                    // URLSearchParams 拼成 username=admin&password=123456&remember=true
+                    await axios.post('api/login', new URLSearchParams({
+                        username: this.username,
+                        password: this.password,
+                        remember: this.remember
+                    }));
+                    // 后端只返回 JSON，页面跳转由前端决定
+                    location.href = 'success.html';
+                } catch (e) {
+                    const status = e.response && e.response.status;
+                    if (status === 401) {
+                        this.message = (e.response.data && e.response.data.message) || '用户名或密码错误';
+                    } else if (status === 400) {
+                        this.message = '用户名和密码不能为空';
+                    } else if (status === 500) {
+                        this.message = '数据库异常，请检查 MySQL 是否已启动';
+                    } else {
+                        this.message = '网络异常，请重试';
+                    }
+                } finally {
+                    this.loading = false;
+                }
+            }
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>

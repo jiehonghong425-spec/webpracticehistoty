@@ -1,1 +1,12 @@
+# 编译输出
+target/
+
+# IDEA 配置
 .idea/
+*.iml
+
+# Maven 本地日志
+*.log
+
+# Word 打开文档时的临时锁文件
+~$*

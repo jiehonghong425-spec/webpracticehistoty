@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客登录（Vue 版）</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: #f5f6f8;
+            color: #222;
+        }
+
+        main {
+            width: 360px;
+            padding: 32px 28px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, .08);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 22px;
+        }
+
+        .status {
+            margin: 0 0 20px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            margin-top: 6px;
+            padding: 9px 10px;
+            font-size: 14px;
+            border: 1px solid #d9dce1;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #4a7dff;
+        }
+
+        .remember-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 8px;
+            padding: 10px;
+            font-size: 15px;
+            color: #fff;
+            background: #4a7dff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3a6ae8;
+        }
+
+        .error {
+            margin: 14px 0 0;
+            font-size: 13px;
+            color: #d93025;
+        }
+    </style>
+</head>
+<body>
+
+<main id="app">
+    <h1>博客登录</h1>
+    <p class="status">演示账号：admin / 123456</p>
+
+    <form @submit.prevent="login">
+        <label for="username">用户名
+            <input id="username" name="username" type="text"
+                   placeholder="请输入用户名" required v-model="username">
+        </label>
+
+        <label for="password">密码
+            <input id="password" name="password" type="password"
+                   placeholder="请输入密码" required v-model="password">
+        </label>
+
+        <label class="remember-option">
+            <input name="remember" type="checkbox" v-model="remember">记住用户名（7 天）
+        </label>
+
+        <button type="submit">登录</button>
+    </form>
+
+    <p v-if="message" class="error">{{ message }}</p>
+</main>
+
+<!-- 本地引用，断网也能跑 -->
+<script src="js/vue.global.prod.js"></script>
+<script src="js/axios.min.js"></script>
+
+<script>
+    Vue.createApp({
+        data() {
+            return {
+                username: '',
+                password: '',
+                remember: false,
+                message: ''
+            }
+        },
+
+        async mounted() {
+            // 页面加载时问后端：上次记住的是谁？
+            try {
+                const response = await axios.get('api/remember-username', {responseType: 'text'});
+                this.username = response.data;
+                // 只有确实回填到了用户名，才把勾选框打上
+                this.remember = this.username !== '';
+            } catch (e) {
+                this.message = '用户名回填失败，可手动输入后登录';
+            }
+        },
+
+        methods: {
+            async login() {
+                this.message = '';
+                try {
+                    // URLSearchParams 会拼成 username=admin&password=123456&remember=true
+                    await axios.post('api/login', new URLSearchParams({
+                        username: this.username,
+                        password: this.password,
+                        remember: this.remember
+                    }));
+                    // 后端只返回 JSON，跳转由前端决定
+                    location.href = 'success.html';
+                } catch (e) {
+                    if (e.response && e.response.status === 401) {
+                        location.href = 'failure.html';
+                    } else {
+                        this.message = '网络异常，请重试';
+                    }
+                }
+            }
+        }
+    }).mount('#app');
+</script>
+
+</body>
+</html>

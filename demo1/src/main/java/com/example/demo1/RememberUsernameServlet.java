@@ -80,13 +80,7 @@ public class RememberUsernameServlet extends HttpServlet {
 
         resp.setHeader("Cache-Control", "no-store");
 
-        // 登录成功：重定向到 success.html（Servlet 跳转 html，属实验要求的 sendRedirect 场景）
-        // 静态页面读不到 Session，所以用户名用 ?user= 带过去，由页面里的 JS 填入
-        String target = req.getContextPath() + "/success.html";
-        String loggedName = user.getUsername();
-        if (loggedName != null && !loggedName.isEmpty()) {
-            target += "?user=" + URLEncoder.encode(loggedName, StandardCharsets.UTF_8);
-        }
-        resp.sendRedirect(target);
+        // 登录成功：先交给 HomeServlet 做鉴权，再由它带上用户名转去 success.html
+        resp.sendRedirect(req.getContextPath() + "/loginform/todo/home");
     }
 }

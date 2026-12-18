@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>登录成功 · 我的博客</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            color: #273534;
+            background: #f5f3ef;
+            font: 16px/1.8 "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        header, main { padding-inline: max(5%, calc((100% - 1080px) / 2)); }
+
+        header {
+            display: flex;
+            align-items: center;
+            min-height: 80px;
+            background: #fff;
+            border-bottom: 1px solid #dfe5df;
+        }
+
+        .brand { color: #273534; font-size: 25px; font-weight: bold; text-decoration: none; }
+
+        main { padding-block: 40px; }
+
+        h1 { margin: 0 0 16px; }
+
+        .result-success { margin: 8px 0; color: #236b58; }
+        .hint { color: #63726b; }
+
+        button {
+            margin-top: 24px;
+            padding: 8px 20px;
+            font: inherit;
+            color: #fff;
+            background: #236b58;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #1c5747; }
+
+        .loading { color: #8a978f; }
+    </style>
+</head>
+<body>
+<header>
+    <a class="brand" href="index.jsp">我的博客</a>
+</header>
+
+<main id="app">
+    <h1>登录成功</h1>
+
+    <p v-if="loading" class="loading">正在确认登录状态…</p>
+
+    <template v-else-if="username">
+        <p class="result-success">欢迎 <strong>{{ username }}</strong> 来到我的博客！</p>
+        <p class="hint">开始记录生活，分享你的学习与思考。</p>
+        <!-- 退出：调 /api/logout 销毁 Session，成功后由前端跳回登录页 -->
+        <button @click="logout">退出登录</button>
+    </template>
+
+    <p v-else class="hint">{{ message }}</p>
+</main>
+
+<script src="js/vue.global.prod.js"></script>
+<script src="js/axios.min.js"></script>
+
+<script>
+    Vue.createApp({
+        data() {
+            return {
+                username: '',
+                loading: true,
+                message: ''
+            };
+        },
+
+        async mounted() {
+            // 静态页面读不到 Session，只能问后端"我是谁"
+            try {
+                const response = await axios.get('api/home');
+                this.username = response.data.username;
+            } catch (e) {
+                // 401 说明没登录或 Session 已超时，直接送回登录页
+                if (e.response && e.response.status === 401) {
+                    location.href = 'login.html';
+                    return;
+                }
+                this.message = '登录状态查询失败，请刷新重试';
+            } finally {
+                this.loading = false;
+            }
+        },
+
+        methods: {
+            async logout() {
+                try {
+                    await axios.post('api/logout');
+                } finally {
+                    location.href = 'login.html';
+                }
+            }
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>

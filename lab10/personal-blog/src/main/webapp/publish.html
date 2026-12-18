@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发布文章 · 个人博客</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+    <header class="site-header">
+        <a class="brand" href="blog.html">个人博客</a>
+        <nav class="nav">
+            <a href="blog.html">首页</a>
+            <a href="publish.html">发布文章</a>
+            <span class="username" v-if="username">{{ username }}</span>
+            <a href="#" @click.prevent="logout">退出登录</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="panel">
+            <h1 class="page-title">发布新文章</h1>
+
+            <form @submit.prevent="publish">
+                <label class="field">文章标题
+                    <input type="text" placeholder="请输入标题" v-model.trim="title" maxlength="200">
+                </label>
+
+                <label class="field">文章内容
+                    <textarea placeholder="请输入正文内容" v-model="content"></textarea>
+                </label>
+
+                <button type="submit" class="btn" :disabled="loading" style="margin-top:22px;">
+                    {{ loading ? '发布中…' : '发布文章' }}
+                </button>
+                <a class="btn btn-ghost" href="blog.html" style="margin-left:12px;">取消</a>
+            </form>
+
+            <p v-if="message" :class="['message', success ? 'success' : 'error']">{{ message }}</p>
+        </div>
+    </main>
+</div>
+
+<script src="js/lib/vue.global.prod.js"></script>
+<script src="js/lib/axios.min.js"></script>
+<script>
+    Vue.createApp({
+        data() {
+            return {
+                title: '',
+                content: '',
+                username: '',
+                loading: false,
+                message: '',
+                success: false
+            };
+        },
+        async mounted() {
+            // 未登录直接回登录页
+            try {
+                const me = await axios.get('api/current-user');
+                this.username = me.data.username || '';
+            } catch (e) {
+                location.href = 'login.html';
+            }
+        },
+        methods: {
+            async publish() {
+                this.message = '';
+                if (!this.title || !this.content) {
+                    this.success = false;
+                    this.message = '标题和内容都不能为空';
+                    return;
+                }
+
+                this.loading = true;
+                try {
+                    await axios.post('api/newarticle', new URLSearchParams({
+                        title: this.title,
+                        content: this.content
+                    }));
+                    this.success = true;
+                    this.message = '发布成功，即将返回首页…';
+                    // 发布成功后回到首页，新文章会显示在列表最前面
+                    setTimeout(() => { location.href = 'blog.html'; }, 800);
+                } catch (e) {
+                    const status = e.response && e.response.status;
+                    if (status === 401) {
+                        location.href = 'login.html';
+                        return;
+                    } else if (status === 400) {
+                        this.message = '标题和内容不能为空';
+                    } else {
+                        this.message = '发布失败，请稍后重试';
+                    }
+                    this.success = false;
+                } finally {
+                    this.loading = false;
+                }
+            },
+            async logout() {
+                try {
+                    await axios.post('api/logout');
+                } catch (e) {
+                    // 忽略
+                }
+                location.href = 'login.html';
+            }
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>
